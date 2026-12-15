@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5e7df" />
+    <meta
+      name="description"
+      content="Sebuah kejutan kecil untuk seseorang yang istimewa."
+    />
+    <title>Untuk Kamu, dengan Sayang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="orbit orbit-one" aria-hidden="true"></div>
+      <div class="orbit orbit-two" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Halaman utama">little love note<span>.</span></a>
+        <div class="topbar-actions">
+          <button class="music-button" id="musicButton" type="button" aria-pressed="false" aria-label="Putar backsound">
+            <span class="music-icon" aria-hidden="true">♫</span>
+            <span id="musicLabel">Putar lagu</span>
+          </button>
+          <span class="topbar-note">dibuat khusus untukmu <span aria-hidden="true">♡</span></span>
+        </div>
+      </header>
+      <audio id="backsound" src="backsound.mp3" autoplay loop preload="auto"></audio>
+
+      <section class="surprise" aria-labelledby="greeting">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SEBUAH HARI YANG ISTIMEWA <span class="eyebrow-line"></span></div>
+        <p class="intro">Untuk seseorang yang selalu membuat hariku lebih indah</p>
+
+        <div class="flower flower-left" aria-hidden="true">✿</div>
+        <div class="flower flower-right" aria-hidden="true">✿</div>
+
+        <div class="envelope-wrap" id="envelopeWrap">
+          <div class="envelope-shadow"></div>
+          <div class="envelope" aria-hidden="true">
+            <div class="envelope-back"></div>
+            <div class="letter-peek">
+              <span>untukmu,</span>
+              <span class="peek-heart">♥</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="seal">♡</div>
+          </div>
+        </div>
+
+        <p class="recipient">Untuk <span>Sayangku</span></p>
+        <h1 id="greeting">Hari ini tentang <em>kamu.</em></h1>
+        <p class="description">
+          Ada sesuatu kecil yang ingin kusampaikan. Luangkan sebentar, ya.
+        </p>
+        <p class="music-hint" id="musicHint" role="status" aria-live="polite">♫ Memutar lagu untukmu</p>
+        <button class="open-button" id="openButton" type="button">
+          <span>Buka suratmu</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="hint">dibuka dengan satu sentuhan <span aria-hidden="true">♡</span></p>
+      </section>
+
+      <section class="journey-launch" aria-label="Perjalanan Kita">
+        <button class="journey-open-button" id="journeyOpenButton" type="button" aria-haspopup="dialog" aria-controls="journeyDialog">
+          <span class="journey-button-icon" aria-hidden="true">♡</span>
+          <span class="journey-button-copy">
+            <span class="journey-eyebrow">CERITA KECIL KITA</span>
+            <span class="journey-button-title">Perjalanan <em>Kita</em></span>
+            <span class="journey-intro">Ketuk untuk membuka kenangan kita</span>
+          </span>
+          <span class="journey-button-arrow" aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <footer class="footer">
+        <span>dibuat dengan sepenuh hati</span>
+        <span aria-hidden="true">✳</span>
+        <span>untuk hari yang tak terlupakan</span>
+      </footer>
+
+      <dialog class="journey-dialog" id="journeyDialog" aria-labelledby="journeyTitle">
+        <button class="close-button" id="journeyCloseButton" type="button" aria-label="Tutup perjalanan kita">×</button>
+        <div class="journey-content">
+          <div class="journey-heading">
+            <p class="journey-eyebrow">CERITA KECIL KITA</p>
+            <h2 id="journeyTitle">Perjalanan <em>Kita</em></h2>
+            <p class="journey-intro">Dua hati, banyak cerita yang ingin selalu kuingat.</p>
+          </div>
+
+          <ol class="journey-list">
+            <li class="journey-item">
+              <span class="journey-marker" aria-hidden="true">01</span>
+              <article class="journey-card">
+                <h3>Pertama kita bertemu</h3>
+                <img src="galeri/1.png" alt="Foto kenangan saat pertama kali bertemu" loading="lazy" />
+                <p>Hari sederhana yang ternyata menjadi awal dari cerita paling istimewa. Nanti ganti dengan ceritamu di sini.</p>
+              </article>
+            </li>
+            <li class="journey-item">
+              <span class="journey-marker" aria-hidden="true">02</span>
+              <article class="journey-card">
+                <h3>Pertemuan ke-2</h3>
+                <img src="galeri/2.png" alt="Foto kenangan dari pertemuan kedua kita" loading="lazy" />
+                <p>Sejak pertemuan itu, selalu ada alasan baru untuk tersenyum. Nanti ganti dengan cerita pertemuan kedua kalian.</p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </dialog>
+
+      <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+        <button class="close-button" id="closeButton" type="button" aria-label="Tutup surat">×</button>
+        <div class="letter-content">
+          <span class="letter-kicker">UNTUK KAMU, HARI INI DAN SETERUSNYA</span>
+          <div class="letter-flower" aria-hidden="true">✿</div>
+          <h2 id="letterTitle">Selamat ulang tahun,<br /><em>Sayangku.</em></h2>
+          <p>
+            Terima kasih sudah hadir dan membuat banyak hal sederhana terasa
+            istimewa. Semoga tahun ini membawa lebih banyak tawa, hal-hal yang
+            kamu impikan, dan hari-hari yang membuatmu merasa dicintai.
+          </p>
+          <p class="letter-last">Aku selalu bersyukur memilikimu. <span aria-hidden="true">♡</span></p>
+          <p class="signature">Dengan cinta, <span>aku</span></p>
+          <button class="celebrate-button" id="celebrateButton" type="button">
+            Kirim peluk virtual <span aria-hidden="true">♡</span>
+          </button>
+          <p class="hug-message" id="hugMessage" role="status" aria-live="polite"></p>
+        </div>
+      </dialog>
+      <dialog class="hug-dialog" id="hugDialog" aria-label="Peluk virtual">
+        <button class="hug-close" id="hugClose" type="button" aria-label="Tutup animasi pelukan">×</button>
+        <div class="hug-scene" aria-hidden="true">
+          <svg class="hug-couple" viewBox="0 0 420 500" role="img" aria-label="Ilustrasi pasangan yang sedang berpelukan">
+            <defs>
+              <linearGradient id="boyTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8c8bd" /><stop offset="1" stop-color="#6e9d91" /></linearGradient>
+              <linearGradient id="girlTop" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#f1adad" /><stop offset="1" stop-color="#d9798d" /></linearGradient>
+              <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdec1" /><stop offset="1" stop-color="#f0b996" /></linearGradient>
+            </defs>
+            <ellipse cx="210" cy="459" rx="145" ry="19" fill="#9c6b71" opacity=".15" />
+            <g class="hug-characters">
+              <path d="M74 457 L84 303 Q91 253 140 239 L178 234 L215 253 Q246 278 248 327 L258 457Z" fill="url(#boyTop)" />
+              <path d="M190 457 L198 319 Q201 270 246 244 L286 236 L326 258 Q355 282 361 329 L370 457Z" fill="url(#girlTop)" />
+              <path d="M144 240 L146 210 L186 207 L194 258 L168 277 L137 256Z" fill="url(#face)" />
+              <path d="M246 246 L244 215 L286 207 L296 260 L268 278 L239 258Z" fill="url(#face)" />
+              <g class="boy-head">
+                <ellipse cx="166" cy="165" rx="49" ry="59" fill="url(#face)" />
+                <path d="M117 163 Q110 113 145 102 Q181 87 205 119 L212 151 Q193 136 178 127 Q155 148 118 146Z" fill="#59413b" />
+                <path d="M133 173 Q140 168 147 173 M177 173 Q184 168 191 173" fill="none" stroke="#68443e" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M153 191 Q166 202 179 191" fill="none" stroke="#bd716c" stroke-width="3" stroke-linecap="round" />
+                <ellipse cx="137" cy="185" rx="8" ry="5" fill="#e99891" opacity=".65" />
+                <ellipse cx="187" cy="185" rx="8" ry="5" fill="#e99891" opacity=".65" />
+              </g>
+              <g class="girl-head">
+                <path d="M214 156 Q205 97 253 87 Q308 80 326 131 L324 224 Q313 250 293 237 L236 218Z" fill="#68454c" />
+                <ellipse cx="268" cy="166" rx="46" ry="57" fill="url(#face)" />
+                <path d="M222 155 Q218 109 259 98 Q296 93 316 128 Q291 132 270 117 Q253 141 221 146Z" fill="#68454c" />
+                <path d="M238 174 Q244 169 251 174 M279 174 Q286 169 293 174" fill="none" stroke="#68443e" stroke-width="3" stroke-linecap="round" />
+                <path d="M252 194 Q266 205 280 194" fill="none" stroke="#bd716c" stroke-width="3" stroke-linecap="round" />
+                <ellipse cx="242" cy="186" rx="8" ry="5" fill="#e99891" opacity=".65" />
+                <ellipse cx="288" cy="186" rx="8" ry="5" fill="#e99891" opacity=".65" />
+              </g>
+              <g class="hug-arm hug-arm-left">
+                <path d="M92 301 Q124 272 160 291 Q210 323 294 330" fill="none" stroke="#649286" stroke-width="42" stroke-linecap="round" />
+                <path d="M288 330 Q306 326 316 337 Q319 345 309 351 L291 350" fill="none" stroke="url(#face)" stroke-width="21" stroke-linecap="round" />
+              </g>
+              <g class="hug-arm hug-arm-right">
+                <path d="M337 306 Q305 281 270 299 Q222 326 129 359" fill="none" stroke="#d87589" stroke-width="40" stroke-linecap="round" />
+                <path d="M137 356 Q117 356 108 368 Q105 377 116 382 L136 377" fill="none" stroke="url(#face)" stroke-width="20" stroke-linecap="round" />
+              </g>
+              <text class="hug-heart" x="210" y="424" text-anchor="middle">♥</text>
+            </g>
+            <g class="hug-sparkles" fill="#fff6e8">
+              <path d="M71 151 Q76 135 81 151 Q97 156 81 161 Q76 177 71 161 Q55 156 71 151Z" />
+              <path d="M341 213 Q345 201 349 213 Q361 217 349 221 Q345 233 341 221 Q329 217 341 213Z" />
+              <path d="M96 223 Q99 214 102 223 Q111 226 102 229 Q99 238 96 229 Q87 226 96 223Z" />
+            </g>
+          </svg>
+        </div>
+        <p class="hug-overlay-message">Peluk hangat buat kamu <span aria-hidden="true">♡</span></p>
+      </dialog>
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>
