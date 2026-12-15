@@ -39,11 +39,6 @@
   animation: scene-out 1000ms ease-in-out forwards;
 }
 
-/* Behind the closing letter, the envelope leaves first. */
-.page:has(.letter-dialog.is-leaving) .scene.is-leaving {
-  animation-duration: 250ms;
-}
-
 dialog.is-leaving[open] {
   pointer-events: none;
   animation: dialog-out 1000ms ease-in-out forwards;
@@ -51,6 +46,16 @@ dialog.is-leaving[open] {
 
 dialog.is-leaving::backdrop {
   animation: dialog-out 1000ms ease-in-out forwards;
+}
+
+/* The letter shrinks back into its envelope (position set in script.js). */
+.letter-dialog.is-leaving[open] {
+  overflow: hidden;
+  animation: letter-fold 750ms cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+
+.letter-dialog.is-leaving::backdrop {
+  animation-duration: 750ms;
 }
 
 .hug-dialog[open]:not(.is-leaving) {
@@ -245,8 +250,8 @@ h1 em {
   transition: opacity 300ms ease;
 }
 
-.surprise:has(.envelope-wrap.is-open) > .eyebrow,
-.surprise:has(.envelope-wrap.is-open) > .intro {
+.surprise:has(.envelope-wrap:is(.is-open, .is-closing)) > .eyebrow,
+.surprise:has(.envelope-wrap:is(.is-open, .is-closing)) > .intro {
   opacity: 0;
 }
 
@@ -269,6 +274,31 @@ h1 em {
   transition: transform 650ms cubic-bezier(0.45, 0, 0.25, 1) 200ms, z-index 0s 525ms;
 }
 
+/* Closing is the same in reverse. Timeline (seconds): 0-0.6 the paper slides
+   in   0.5-1.15 the flap folds down   1.05-1.4 the seal goes on. */
+.envelope-wrap.is-closing .letter-peek {
+  z-index: 1;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope-wrap.is-closing .envelope-front {
+  z-index: 2;
+}
+
+.envelope-wrap.is-closing .envelope-flap {
+  z-index: 3;
+  transition: transform 650ms cubic-bezier(0.45, 0, 0.25, 1) 500ms, z-index 0s 825ms;
+}
+
+.envelope-wrap.is-closing .seal {
+  z-index: 4;
+  transition: opacity 350ms ease 1050ms, transform 350ms ease 1050ms;
+}
+
+.surprise:has(.envelope-wrap.is-closing) {
+  pointer-events: none;
+}
+
 /* While it opens, the envelope comes slightly closer and everything else
    dims, so the opening is the only thing to watch. Timeline (seconds):
    0-0.3 seal fades   0.2-0.85 flap folds back   0.75-1.5 letter slides out
@@ -287,8 +317,8 @@ h1 em {
   transition: opacity 500ms ease;
 }
 
-.surprise:has(.envelope-wrap.is-open) > :not(.envelope-wrap):not(.eyebrow):not(.intro),
-.page:has(.envelope-wrap.is-open) .footer {
+.surprise:has(.envelope-wrap:is(.is-open, .is-closing)) > :not(.envelope-wrap):not(.eyebrow):not(.intro),
+.page:has(.envelope-wrap:is(.is-open, .is-closing)) .footer {
   opacity: 0.3;
 }
 
@@ -694,6 +724,11 @@ h1 em {
 
 @keyframes scene-out {
   to { opacity: 0; transform: translateY(-16px); filter: blur(8px); }
+}
+
+@keyframes letter-fold {
+  80% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--fold-x), var(--fold-y)) scale(var(--fold-scale)); }
 }
 
 @keyframes dialog-out {

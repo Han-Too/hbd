@@ -1,3 +1,4 @@
+const letterPaper = document.querySelector(".letter-peek");
 const openButton = document.querySelector("#openButton");
 const closeButton = document.querySelector("#closeButton");
 const letterDialog = document.querySelector("#letterDialog");
@@ -31,6 +32,8 @@ const ENVELOPE_OPENS_MS = 1650;
 const HUG_MS = 8000; // matches the hug animations
 const HUG_HOLD_MS = 2000; // the finished hug stays a moment, then closes
 const LETTER_HOLD_MS = 2000; // then the letter stays a moment, then closes
+const LETTER_FOLDS_MS = 750; // the paper shrinks back, matches letter-fold
+const ENVELOPE_CLOSES_MS = 1800; // paper in, flap down, seal on, short pause
 const FADE_MS = 1000; // matches scene-out and dialog-out in animations.css
 
 let hugTimer;
@@ -113,18 +116,35 @@ function fadeOutScene(scene, onHidden) {
 }
 
 // Fades a dialog out, then closes it. Its "close" event continues the story.
-function fadeOutDialog(dialog) {
+function fadeOutDialog(dialog, duration = FADE_MS) {
   if (!dialog.open || dialog.classList.contains("is-leaving")) {
     return;
   }
   dialog.classList.add("is-leaving");
-  window.setTimeout(() => dialog.close(), motionTime(FADE_MS));
+  window.setTimeout(() => dialog.close(), motionTime(duration));
+}
+
+// The letter shrinks back to where its paper sticks out of the envelope.
+function foldLetter() {
+  if (letterDialog.classList.contains("is-leaving")) {
+    return;
+  }
+  const from = letterDialog.getBoundingClientRect();
+  const to = letterPaper.getBoundingClientRect();
+  letterDialog.style.setProperty("--fold-x", `${to.left + to.width / 2 - (from.left + from.width / 2)}px`);
+  letterDialog.style.setProperty("--fold-y", `${to.top + to.height / 2 - (from.top + from.height / 2)}px`);
+  letterDialog.style.setProperty("--fold-scale", to.width / from.width);
+  fadeOutDialog(letterDialog, LETTER_FOLDS_MS);
 }
 
 [letterDialog, hugDialog, journeyDialog].forEach((dialog) => {
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
-    fadeOutDialog(dialog);
+    if (dialog === letterDialog) {
+      foldLetter();
+    } else {
+      fadeOutDialog(dialog);
+    }
   });
   dialog.addEventListener("close", () => dialog.classList.remove("is-leaving"));
 });
@@ -156,8 +176,8 @@ function flyInEnvelope() {
 }
 
 function openLetter() {
-  if (envelopeWrap.classList.contains("is-open")) {
-    return; // already opening
+  if (envelopeWrap.matches(".is-open, .is-closing")) {
+    return; // already moving
   }
   if (backsound.paused) {
     playBacksound();
@@ -169,18 +189,25 @@ function openLetter() {
 openButton.addEventListener("click", openLetter);
 envelopeWrap.addEventListener("click", openLetter);
 
-closeButton.addEventListener("click", () => fadeOutDialog(letterDialog));
+closeButton.addEventListener("click", foldLetter);
 
-// Closed before the hug: back to the envelope. After the hug: on to our story.
+// The envelope closes around the paper. Before the hug that is all, so the
+// letter can be opened again. After the hug it fades out and our story follows.
 letterDialog.addEventListener("close", () => {
   window.clearTimeout(letterTimer);
-  envelopeWrap.classList.remove("is-open");
-  if (isHugged) {
+  envelopeWrap.classList.replace("is-open", "is-closing");
+  window.setTimeout(() => {
+    if (!isHugged) {
+      envelopeWrap.classList.remove("is-closing");
+      return;
+    }
     isHugged = false;
     hugMessage.textContent = "";
-    letterScene.hidden = true;
-    showScene(storyScene);
-  }
+    fadeOutScene(letterScene, () => {
+      envelopeWrap.classList.remove("is-closing");
+      showScene(storyScene);
+    });
+  }, motionTime(ENVELOPE_CLOSES_MS));
 });
 
 /* 3. The hug plays on top of the letter. */
@@ -206,7 +233,7 @@ hugDialog.addEventListener("close", () => {
   confettiLayer.replaceChildren();
   isHugged = true;
   hugMessage.textContent = "Peluk paling hangat sudah sampai. Semoga harimu indah! ♡";
-  letterTimer = window.setTimeout(() => fadeOutDialog(letterDialog), LETTER_HOLD_MS);
+  letterTimer = window.setTimeout(foldLetter, LETTER_HOLD_MS);
 });
 
 function dropConfetti() {
